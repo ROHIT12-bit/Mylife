@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hina+Mincho&display=swap');
+
+:root {
+    --primary-color: #00f5ff;
+    --secondary-color: #ff00e6;
+    --background-color: #0b0b12;
+    --card-background: #1a1a2e;
+    --glow-color: rgba(0, 245, 255, 0.7);
+    --secondary-glow-color: rgba(255, 0, 230, 0.7);
+    --border-radius: 18px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Particle Effects */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.03; /* More subtle */
+    z-index: -1;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.fade-in-content {
+    animation: contentFadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 0.03; }
+}
+
+@keyframes contentFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    transition: opacity 0.5s ease;
+}
+
+.loading-symbol {
+    width: 100px;
+    height: 100px;
+    border: 5px solid var(--primary-color);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 20px var(--glow-color);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.main-header {
+    height: 30vh;
+    background-image: url('https://i.pinimg.com/originals/a9/a8/a1/a9a8a17481e214c7185b1a4371a55b6a.gif');
+    background-size: cover;
+    background-position: center;
+    border-bottom: 3px solid var(--primary-color);
+    box-shadow: 0 0 20px var(--glow-color);
+}
+
+.search-section {
+    padding: 1.5rem;
+}
+
+.search-bar {
+    width: 90%;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--primary-color);
+    background-color: var(--card-background);
+    color: white;
+    font-size: 1rem;
+    box-shadow: 0 0 15px var(--glow-color);
+    transition: all 0.3s ease;
+}
+
+.search-bar:focus {
+    outline: none;
+    box-shadow: 0 0 40px var(--glow-color), 0 0 20px var(--secondary-glow-color);
+    transform: scale(1.08);
+}
+
+.anime-card-title {
+    font-family: 'Hina Mincho', serif;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.anime-grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.anime-card {
+    background-color: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.anime-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6),
+                0 0 35px var(--glow-color),
+                0 0 15px var(--secondary-glow-color) inset;
+}
+
+.anime-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.anime-card-body {
+    padding: 1rem;
+}
+
+.anime-card-title {
+    font-family: 'Hina Mincho', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.anime-card-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--primary-color);
+}
+
+@media (min-width: 768px) {
+    .main-header {
+        height: 40vh;
+    }
+
+    .search-bar {
+        width: 60%;
+    }
+
+    .anime-grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 2rem;
+        padding: 2rem;
+    }
+
+    .anime-card img {
+        height: 350px;
+    }
+
+    .anime-card-body {
+        padding: 1.5rem;
+    }
+
+    .anime-card-title {
+        font-size: 1.2rem;
+    }
+}
