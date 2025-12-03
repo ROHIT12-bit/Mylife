@@ -1,0 +1,138 @@
+.anime-info-container {
+    padding: 1rem;
+}
+
+.anime-info-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.anime-poster {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    border-radius: var(--border-radius);
+    box-shadow: 0 0 20px var(--glow-color);
+}
+
+.anime-title {
+    font-family: 'Hina Mincho', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.anime-meta {
+    justify-content: center;
+}
+
+.genre-badges {
+    justify-content: center;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    justify-content: center;
+}
+
+.stars-outer {
+    position: relative;
+    display: inline-block;
+}
+
+.stars-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+}
+
+.stars-outer::before {
+    content: '★★★★★';
+    color: #ccc;
+}
+
+.stars-inner::before {
+    content: '★★★★★';
+    color: var(--primary-color);
+}
+
+.streaming-button {
+    width: 100%;
+    text-align: center;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    border: none;
+    box-shadow: 0 0 15px var(--glow-color);
+    transition: all 0.3s ease;
+}
+
+.streaming-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--glow-color), 0 0 10px var(--secondary-glow-color);
+}
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+}
+
+.character-card {
+    text-align: center;
+}
+
+.character-card img {
+    width: 100%;
+    border-radius: var(--border-radius);
+    margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .anime-info-container {
+        padding: 2rem;
+    }
+
+    .anime-info-header {
+        flex-direction: row;
+    gap: 3rem;
+    align-items: flex-start;
+    }
+
+    .anime-poster {
+        width: 300px;
+        margin: 0;
+    }
+
+    .anime-title {
+        font-size: 3rem;
+        text-align: left;
+    }
+
+    .anime-meta {
+        justify-content: flex-start;
+    }
+
+    .genre-badges {
+        justify-content: flex-start;
+    }
+
+    .rating {
+        justify-content: flex-start;
+    }
+
+    .streaming-button {
+        width: auto;
+    }
+}
